@@ -5,5 +5,11 @@
   </head>
   <body>
     Index
+    <a href="/new">New Message</a>
+    <ul>
+        <% messages.forEach((item) => { %>
+    <%- include('message', {message: item.text, author: item.user, date: item.added}); %>
+<% }); %>
+</ul>
   </body>
 </html>

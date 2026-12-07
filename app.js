@@ -24,11 +24,19 @@ const messages = [
 ];
 
 app.get("/", (req, res) => {
-  res.render("index");
+  res.render("index", { messages });
 });
 
 app.get("/new", (req, res) => {
   res.render("new");
+});
+
+app.get("/message/:author", (req, res) => {
+  const { author } = req.params;
+  const [{ text, user, added }] = messages.filter(
+    (item) => item.user == author,
+  );
+  res.render("open-message", { text, user, added });
 });
 
 app.post("/new", (req, res) => {
