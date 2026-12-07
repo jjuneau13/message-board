@@ -8,6 +8,8 @@ app.set("view engine", "ejs");
 const assetsPath = path.join(__dirname, "public");
 app.use(express.static(assetsPath));
 
+app.use(express.urlencoded({ extended: true }));
+
 const messages = [
   {
     text: "Hi there!",
@@ -22,5 +24,25 @@ const messages = [
 ];
 
 app.get("/", (req, res) => {
-  app.render("index");
+  res.render("index");
+});
+
+app.get("/new", (req, res) => {
+  res.render("new");
+});
+
+app.post("/new", (req, res) => {
+  messages.push({
+    text: req.body.message,
+    user: req.body.author,
+    added: new Date(),
+  });
+  res.redirect("/");
+});
+
+app.listen(3000, (error) => {
+  if (error) {
+    throw error;
+  }
+  console.log("listening on port 3000");
 });
