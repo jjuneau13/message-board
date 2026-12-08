@@ -31,11 +31,9 @@ app.get("/new", (req, res) => {
   res.render("new");
 });
 
-app.get("/message/:author", (req, res) => {
-  const { author } = req.params;
-  const [{ text, user, added }] = messages.filter(
-    (item) => item.user == author,
-  );
+app.get("/message/:index", (req, res) => {
+  const { index } = req.params;
+  const [{ text, user, added }] = messages.filter((item, i) => i == index);
   res.render("open-message", { text, user, added });
 });
 

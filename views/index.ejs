@@ -4,11 +4,11 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    Index
+    <h1>Messages:</h1>
     <a href="/new">New Message</a>
     <ul>
-        <% messages.forEach((item) => { %>
-    <%- include('message', {message: item.text, author: item.user, date: item.added}); %>
+        <% messages.forEach((item, index) => { %>
+    <%- include('message', {message: item.text, author: item.user, date: item.added, index}); %>
 <% }); %>
 </ul>
   </body>
