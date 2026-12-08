@@ -46,7 +46,7 @@ app.post("/new", (req, res) => {
   res.redirect("/");
 });
 
-app.listen(3000, (error) => {
+app.listen(process.env.PORT || 3000, (error) => {
   if (error) {
     throw error;
   }
