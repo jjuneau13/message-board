@@ -1,4 +1,5 @@
 const { Pool } = require("pg");
+process.loadEnvFile("./.env");
 
 module.exports = new Pool({
   host: process.env.PGHOST,

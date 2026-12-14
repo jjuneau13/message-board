@@ -1,13 +1,13 @@
 const { Client } = require("pg");
 
 const SQL =
-  "CREATE TABLE IF NOT EXISTS messages (id INTEGER GENERATED ALWAYS AS IDENTITY, author VARCHAR(20), message VARCHAR(255))";
+  "CREATE TABLE IF NOT EXISTS messages (id INTEGER GENERATED ALWAYS AS IDENTITY, author VARCHAR(20), message VARCHAR(255), created TIMESTAMPTZ)";
 
 async function main() {
   const client = new Client(
-    process.env.DATABASE_URL
+    process.env.DATABASE_PUBLIC_URL
       ? {
-          connectionString: process.env.DATABASE_URL,
+          connectionString: process.env.DATABASE_PUBLIC_URL,
           ssl: { rejectUnauthorized: false },
         }
       : {

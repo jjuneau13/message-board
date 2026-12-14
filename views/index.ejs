@@ -7,8 +7,8 @@
     <h1>Messages:</h1>
     <a href="/new">New Message</a>
     <ul>
-        <% messages.forEach((item, index) => { %>
-    <%- include('message', {message: item.text, author: item.user, date: item.added, index}); %>
+        <% messages.rows.forEach((item) => { %>
+    <%- include('message', {message: item.text, author: item.user, date: item.added, index: item.id}); %>
 <% }); %>
 </ul>
   </body>

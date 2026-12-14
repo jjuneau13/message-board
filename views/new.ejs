@@ -7,9 +7,9 @@
     <form method="POST" action="/new">
       <h1>New Message:</h1>
       <label for="author">Author:</label>
-      <input type="text" id="author" name="author" required />
+      <input type="text" id="author" name="author" maxlength="20" required />
       <label for="message">Message:</label>
-      <input type="text" id="message" name="message" required />
+      <input type="text" id="message" name="message" maxlength="255" required />
       <button>Submit</button>
     </form>
     <a href="/">Go Back</a>

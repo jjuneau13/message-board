@@ -1,5 +1,4 @@
 const express = require("express");
-const script = require("./db/script");
 const messageRouter = require("./routes/messageRouter");
 const app = express();
 const path = require("node:path");
