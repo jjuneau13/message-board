@@ -10,4 +10,6 @@ messageRouter.get("/message/:index", messageController.messageGet);
 
 messageRouter.post("/new", messageController.messageCreatePost);
 
+messageRouter.post("/delete", messageController.messageDelete);
+
 module.exports = messageRouter;

@@ -19,4 +19,8 @@ async function postMessage(text, user, added) {
   );
 }
 
-module.exports = { postMessage, getMessages, getMessage };
+async function deleteMessage(index) {
+  await pool.query("DELETE FROM messages WHERE id = $1", [index]);
+}
+
+module.exports = { postMessage, getMessages, getMessage, deleteMessage };

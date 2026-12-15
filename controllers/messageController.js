@@ -24,7 +24,7 @@ async function messageGet(req, res) {
   const { index } = req.params;
   const message = await db.getMessage(index);
   const { text, author, created } = message.rows[0];
-  res.render("open-message", { text, author, created });
+  res.render("open-message", { text, author, created, index });
 }
 
 const messageCreatePost = [
@@ -40,4 +40,16 @@ const messageCreatePost = [
   },
 ];
 
-module.exports = { homepageGet, userCreateGet, messageGet, messageCreatePost };
+async function messageDelete(req, res) {
+  const { index } = req.params;
+  await db.deleteMessage(index);
+  res.redirect("/");
+}
+
+module.exports = {
+  homepageGet,
+  userCreateGet,
+  messageGet,
+  messageCreatePost,
+  messageDelete,
+};
