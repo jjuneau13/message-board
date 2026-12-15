@@ -1,5 +1,5 @@
 const db = require("../db/queries");
-const { body, matchedDate, validationResult } = require("express-validator");
+const { body, matchedData, validationResult } = require("express-validator");
 
 const validateMessage = [
   body("author")
